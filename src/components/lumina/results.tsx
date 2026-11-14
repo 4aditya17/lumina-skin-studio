@@ -15,7 +15,7 @@ const NOTES = [
 ];
 
 export function Results() {
-  const [pos, setPos] = useState(50);
+  const [pos, setPos] = useState(58);
   const { requestBooking } = useBooking();
 
   return (
