@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Frontend-only prototype: booking state lives in `BookingProvider` context (src/components/lumina/booking-context.tsx); no backend — keeps the demo self-contained.
+- Pure booking rules (prices, slot matrix, Sunday/past blocking, .ics) live in src/lib/booking.ts with tests in booking.test.ts — keep UI free of business logic.
+- Clock-dependent UI reads `now` from context (set after mount) to avoid SSR hydration mismatches.
