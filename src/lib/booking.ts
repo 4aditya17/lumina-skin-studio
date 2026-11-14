@@ -137,8 +137,13 @@ function periodOf(time: string): SlotPeriod {
   return "Evening";
 }
 
+function parseTime(time: string): [number, number] {
+  const [h = 0, m = 0] = time.split(":").map(Number);
+  return [h, m];
+}
+
 export function formatTimeLabel(time: string): string {
-  const [h, m] = time.split(":").map(Number);
+  const [h, m] = parseTime(time);
   const suffix = h >= 12 ? "PM" : "AM";
   const h12 = h % 12 === 0 ? 12 : h % 12;
   return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
@@ -163,7 +168,7 @@ export function getSlotsForDate(date: Date, now: Date = new Date()): Slot[] {
   const isToday = startOfDay(date).getTime() === startOfDay(now).getTime();
   const key = dateKey(date);
   return times.map((time) => {
-    const [h, m] = time.split(":").map(Number);
+    const [h, m] = parseTime(time);
     const slotDate = new Date(date.getFullYear(), date.getMonth(), date.getDate(), h, m);
     const passed = isToday && slotDate.getTime() <= now.getTime() + 60 * 60 * 1000;
     return {
@@ -192,7 +197,7 @@ const icsLocal = (d: Date) =>
 const icsEscape = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 
 export function buildIcs(opts: { treatment: Treatment; date: Date; time: string; patientName: string }): string {
-  const [h, m] = opts.time.split(":").map(Number);
+  const [h, m] = parseTime(opts.time);
   const start = new Date(opts.date.getFullYear(), opts.date.getMonth(), opts.date.getDate(), h, m);
   const end = new Date(start.getTime() + opts.treatment.durationMins * 60 * 1000);
   const stamp = new Date();
